@@ -6,6 +6,13 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `FactoryOverCreate` cop: records are built with factories, not with `Model.create!`, `Model.new(...).save` or
+  `Model.find_or_create_by!` (the described class is skipped).
+- `RepeatedAttributesToTrait` cop (info severity): a literal attribute passed to the same factory at least `Min` (3)
+  times in a spec file should be a trait.
+
 ## [0.3.1] - 2026-12-07
 
 ### Fixed

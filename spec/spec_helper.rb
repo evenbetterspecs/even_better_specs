@@ -7,8 +7,8 @@ require "tmpdir"
 require "even_better_specs"
 
 module CopHelper
-  # Runs the gem's CLI config against `source` and returns the offending cop names.
-  def offenses(source, path: "example_spec.rb")
+  # Runs the gem's CLI config against `source` and returns the offending cop names (or another offense `field`).
+  def offenses(source, path: "example_spec.rb", field: "cop_name")
     Dir.mktmpdir do |dir|
       path = File.join(dir, path)
       FileUtils.mkdir_p(File.dirname(path))
@@ -16,7 +16,7 @@ module CopHelper
       stdout = $stdout
       $stdout = StringIO.new
       RuboCop::CLI.new.run(["--config", EvenBetterSpecs::CONFIG, "--cache", "false", "--format", "json", path])
-      JSON.parse($stdout.string).fetch("files").flat_map { |file| file["offenses"].map { |o| o["cop_name"] } }
+      JSON.parse($stdout.string).fetch("files").flat_map { |file| file["offenses"].map { |o| o[field] } }
     ensure
       $stdout = stdout
     end

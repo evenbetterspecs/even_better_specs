@@ -42,6 +42,15 @@ RSpec/ContextWording:
 EvenBetterSpecs/FactoriesNotFixtures:
   Description: Use factories instead of fixtures.
   Enabled: true
+EvenBetterSpecs/FactoryOverCreate:
+  Description: Build records with factories, not with `Model.create`.
+  Enabled: true
+  # Top-level constants whose `create` / `save` is not a model's.
+  AllowedNamespaces:
+    - BCrypt
+    - FactoryBot
+    - Stripe
+    - Tempfile
 
 # Leverage described class
 RSpec/DescribedClass:
@@ -114,6 +123,12 @@ EvenBetterSpecs/CreateOnlyNeededData:
   Description: Do not create more records than the example needs.
   Enabled: true
   Max: 3
+EvenBetterSpecs/RepeatedAttributesToTrait:
+  Description: Move a literal attribute repeated for the same factory into a trait.
+  Enabled: true
+  Min: 3
+  # Heuristic: it reports but does not fail the run.
+  Severity: info
 
 # Self-contained examples
 EvenBetterSpecs/NoHelperMethods:

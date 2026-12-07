@@ -31,7 +31,7 @@ not reported. It cannot be combined with autocorrect, which would rewrite lines 
 |---|---|
 | Describe what you are testing | `RSpec/DescribeClass`, `EvenBetterSpecs/DescribeMethod` |
 | Use contexts | `RSpec/ContextMethod`, `RSpec/ContextWording` (`when`) |
-| Factories, not fixtures | `EvenBetterSpecs/FactoriesNotFixtures` |
+| Factories, not fixtures | `EvenBetterSpecs/FactoriesNotFixtures`, `EvenBetterSpecs/FactoryOverCreate` (flags `Model.create!`, `Model.new(...).save` and `Model.find_or_create_by!`, except on the described class) |
 | Leverage described class | `RSpec/DescribedClass` |
 | Use subject | `EvenBetterSpecs/UseSubject` |
 | Short description | `EvenBetterSpecs/ShortDescription` (`Max: 100`) |
@@ -47,7 +47,7 @@ not reported. It cannot be combined with autocorrect, which would rewrite lines 
 | Don't use shared examples | `EvenBetterSpecs/NoSharedExamples` |
 | Self-contained examples | `EvenBetterSpecs/NoHelperMethods` (examples do not call methods defined in the spec file) |
 | Stub environment variables | `EvenBetterSpecs/StubEnv` (flags writes to `ENV`) |
-| Create only the data you need | `EvenBetterSpecs/CreateOnlyNeededData` (`*_list` above `Max: 2`) |
+| Create only the data you need | `EvenBetterSpecs/CreateOnlyNeededData` (`*_list` above `Max: 2`), `EvenBetterSpecs/RepeatedAttributesToTrait` (the same literal attribute passed to the same factory `Min: 3` times in a file; reported as `info`, so it does not fail the run) |
 
 "Mock external dependencies" and "Stub HTTP requests" cannot be detected statically. For HTTP, use
 `WebMock.disable_net_connect!` in `spec_helper.rb` so unstubbed requests fail.
