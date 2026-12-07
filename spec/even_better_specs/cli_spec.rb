@@ -63,6 +63,19 @@ RSpec.describe EvenBetterSpecs::CLI do
       end
     end
 
+    context "when asked for the version" do
+      it "prints the gem's version and RuboCop's" do
+        output = StringIO.new
+        stdout, $stdout = $stdout, output
+
+        status = described_class.run(["--version"])
+
+        $stdout = stdout
+        expect(output.string).to eq("even_better_specs #{EvenBetterSpecs::VERSION} (RuboCop #{RuboCop::Version::STRING})\n")
+        expect(status).to eq(0)
+      end
+    end
+
     context "when combined with autocorrect" do
       it "refuses to run" do
         status, _, err = run_in_repo(["--diff", "-a"], committed: { "README" => "x" }, changed: { "README" => "y" })
