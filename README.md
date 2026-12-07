@@ -44,6 +44,7 @@ not reported. It cannot be combined with autocorrect, which would rewrite lines 
 | Let's not | `EvenBetterSpecs/NoLet` |
 | Avoid hooks | `EvenBetterSpecs/NoHooks` |
 | Don't use shared examples | `EvenBetterSpecs/NoSharedExamples` |
+| Self-contained examples | `EvenBetterSpecs/NoHelperMethods` (examples do not call methods defined in the spec file) |
 | Stub environment variables | `EvenBetterSpecs/StubEnv` (flags writes to `ENV`) |
 | Create only the data you need | `EvenBetterSpecs/CreateOnlyNeededData` (`*_list` above `Max: 2`) |
 

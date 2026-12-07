@@ -114,3 +114,8 @@ EvenBetterSpecs/CreateOnlyNeededData:
   Description: Do not create more records than the example needs.
   Enabled: true
   Max: 3
+
+# Self-contained examples
+EvenBetterSpecs/NoHelperMethods:
+  Description: Examples do not call methods defined in the spec file.
+  Enabled: true

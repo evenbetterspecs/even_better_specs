@@ -6,6 +6,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `NoHelperMethods` cop: examples do not call methods defined in the spec file.
+
 ## [0.2.0]
 
 ### Added
