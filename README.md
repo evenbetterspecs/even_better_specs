@@ -38,6 +38,7 @@ not reported. It cannot be combined with autocorrect, which would rewrite lines 
 | Group expectations | `EvenBetterSpecs/GroupExpectations` |
 | All possible cases | `EvenBetterSpecs/AllPossibleCases` (flags a `describe` with a single `context`; reported as `info`, so it does not fail the run) |
 | Request vs controller specs | `EvenBetterSpecs/RequestSpecs` |
+| Use route helpers | `EvenBetterSpecs/RouteHelpers` (flags path strings in request specs; reported as `info`, so it does not fail the run) |
 | Expect vs should syntax | `EvenBetterSpecs/ExpectSyntax` |
 | Redundant require | `EvenBetterSpecs/RedundantRequire` (autocorrectable) |
 | Instance double over double | `RSpec/VerifiedDoubles` |

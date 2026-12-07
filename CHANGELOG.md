@@ -9,6 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 ### Added
 
 - `NoHelperMethods` cop: examples do not call methods defined in the spec file.
+- `RouteHelpers` cop (info severity): request specs call route helpers instead of hardcoding path strings.
 
 ## [0.2.0]
 

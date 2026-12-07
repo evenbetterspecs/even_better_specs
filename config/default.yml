@@ -119,3 +119,10 @@ EvenBetterSpecs/CreateOnlyNeededData:
 EvenBetterSpecs/NoHelperMethods:
   Description: Examples do not call methods defined in the spec file.
   Enabled: true
+
+# Use route helpers in request specs
+EvenBetterSpecs/RouteHelpers:
+  Description: Request specs call route helpers instead of hardcoding path strings.
+  Enabled: true
+  # Some routes have no helper: it reports but does not fail the run.
+  Severity: info

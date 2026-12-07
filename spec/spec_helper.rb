@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "fileutils"
 require "json"
 require "stringio"
 require "tmpdir"
@@ -7,9 +8,10 @@ require "even_better_specs"
 
 module CopHelper
   # Runs the gem's CLI config against `source` and returns the offending cop names.
-  def offenses(source)
+  def offenses(source, path: "example_spec.rb")
     Dir.mktmpdir do |dir|
-      path = File.join(dir, "example_spec.rb")
+      path = File.join(dir, path)
+      FileUtils.mkdir_p(File.dirname(path))
       File.write(path, source)
       stdout = $stdout
       $stdout = StringIO.new
