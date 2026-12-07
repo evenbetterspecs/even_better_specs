@@ -6,6 +6,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0.pre] - 2026-12-07
+
 ### Added
 
 - `FactoryOverCreate` cop: records are built with factories, not with `Model.create!`, `Model.new(...).save` or
