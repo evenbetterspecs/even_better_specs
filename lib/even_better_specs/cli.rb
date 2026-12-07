@@ -9,6 +9,11 @@ module EvenBetterSpecs
 
     def self.run(argv)
       args = argv.dup
+      if args.intersect?(%w[-v --version])
+        puts "even_better_specs #{VERSION} (RuboCop #{RuboCop::Version::STRING})"
+        return 0
+      end
+
       flag = args.find { |arg| arg == "--diff" || arg.start_with?("--diff=") }
       return rubocop(args) unless flag
 

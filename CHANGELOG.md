@@ -6,6 +6,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `even_better_specs --version` (and `-v`) prints the gem's version, with RuboCop's in brackets, instead of only RuboCop's.
+
 ## [0.3.0] - 2026-12-07
 
 ### Added
