@@ -6,6 +6,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `RouteHelpers` message: when the route has no name (Rails names none whose path has a dynamic segment), it
+  suggests giving it one with `as:`.
+
 ## [0.4.0.pre] - 2026-12-07
 
 ### Added

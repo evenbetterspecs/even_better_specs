@@ -17,7 +17,9 @@ module RuboCop
       class RouteHelpers < Base
         MSG = "Prefer a route helper (e.g. `users_path`) over a path string when one exists. " \
               "In a Rails project, find it with `bin/rails routes -g <path>`, " \
-              "passing the full path with sample ids (e.g. `-g /users/1/posts/2`)."
+              "passing the full path with sample ids (e.g. `-g /users/1/posts/2`). " \
+              "If the route has no name (Rails names none whose path has a dynamic segment, " \
+              "e.g. `post 'users/:id/activate' => 'users#activate'`), give it one with `as:` to get a helper."
         RESTRICT_ON_SEND = %i[get post put patch delete head].freeze
 
         def_node_search :request_type?, "(pair (sym :type) (sym :request))"

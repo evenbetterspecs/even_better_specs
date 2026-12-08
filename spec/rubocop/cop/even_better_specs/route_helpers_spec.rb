@@ -20,6 +20,28 @@ RSpec.describe RuboCop::Cop::EvenBetterSpecs::RouteHelpers do
     expect(offenses(source)).to eq(["EvenBetterSpecs/RouteHelpers"] * 6)
   end
 
+  it "suggests naming the route when it has no helper" do
+    source = <<~'RUBY'
+      describe ShopifyChangeAcknowledgementsController, type: :request do
+        it 'marks the change as seen' do
+          post "/api/v1/cloud/companies/#{company.id}/shipments/#{shipment.id}/shopify_changes/seen"
+
+          expect(response).to have_http_status(:ok)
+        end
+      end
+    RUBY
+
+    expect(offenses(source, field: "message")).to eq(
+      [
+        "Prefer a route helper (e.g. `users_path`) over a path string when one exists. " \
+        "In a Rails project, find it with `bin/rails routes -g <path>`, " \
+        "passing the full path with sample ids (e.g. `-g /users/1/posts/2`). " \
+        "If the route has no name (Rails names none whose path has a dynamic segment, " \
+        "e.g. `post 'users/:id/activate' => 'users#activate'`), give it one with `as:` to get a helper."
+      ]
+    )
+  end
+
   it "flags specs under spec/requests without type metadata" do
     source = <<~RUBY
       describe UsersController do
