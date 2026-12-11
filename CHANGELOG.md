@@ -6,14 +6,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [0.4.1.pre] - 2026-12-08
-
-### Changed
-
-- `RouteHelpers` message: when the route has no name (Rails names none whose path has a dynamic segment), it
-  suggests giving it one with `as:`.
-
-## [0.4.0.pre] - 2026-12-07
+## [0.4.1] - 2026-12-11
 
 ### Added
 
@@ -21,6 +14,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
   `Model.find_or_create_by!` (the described class is skipped).
 - `RepeatedAttributesToTrait` cop (info severity): a literal attribute passed to the same factory at least `Min` (3)
   times in a spec file should be a trait.
+
+### Changed
+
+- `RouteHelpers` message: when the route has no name (Rails names none whose path has a dynamic segment), it
+  suggests giving it one with `as:`.
 
 ## [0.3.1] - 2026-12-07
 
